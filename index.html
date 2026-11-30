@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Artist Projext52 - Christmas Party Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +16,13 @@
       -webkit-user-select: none;
     }
 
-    body {
-      min-height: 100vh;
+    html, body {
+      height: 100dvh;
+      width: 100%;
       overflow: hidden;
+    }
+
+    body {
       font-family: 'Prompt', sans-serif;
       background: radial-gradient(circle at 50% 35%, #8b151e 0%, #4a070c 60%, #240205 100%);
       color: #fff8eb;
@@ -26,8 +30,12 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 16px 26px;
+      padding:
+        max(12px, env(safe-area-inset-top))
+        14px
+        max(14px, env(safe-area-inset-bottom));
       position: relative;
+      gap: 6px;
     }
 
     #snow-canvas {
@@ -41,10 +49,10 @@
       position: fixed;
       top: 50%;
       left: 50%;
-      width: 380px;
-      height: 520px;
+      width: 340px;
+      height: 460px;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(255, 215, 130, 0.28) 0%, rgba(255, 180, 80, 0) 70%);
+      background: radial-gradient(circle, rgba(255, 215, 130, 0.25) 0%, rgba(255, 180, 80, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
@@ -52,7 +60,7 @@
     header {
       text-align: center;
       z-index: 10;
-      margin-top: 4px;
+      flex-shrink: 0;
     }
 
     .badge {
@@ -60,17 +68,18 @@
       background: rgba(255, 248, 235, 0.14);
       border: 1px solid rgba(255, 223, 145, 0.45);
       backdrop-filter: blur(6px);
-      padding: 4px 14px;
+      padding: 3px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      letter-spacing: 1.5px;
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
       color: #ffe39f;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
     }
 
     h1 {
       font-family: 'Mountains of Christmas', cursive;
-      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      font-size: clamp(1.45rem, 4.8vw, 2.1rem);
+      line-height: 1.15;
       color: #fff8eb;
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5);
       letter-spacing: 1px;
@@ -81,6 +90,7 @@
       z-index: 10;
       width: 100%;
       flex: 1;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -96,15 +106,20 @@
     .float-wrapper {
       animation: floating 4s ease-in-out infinite;
       transform-style: preserve-3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 100%;
     }
 
     @keyframes floating {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      50% { transform: translateY(-7px); }
     }
 
     .card-3d {
-      width: min(76vw, 330px);
+      height: min(52dvh, 420px);
+      max-width: 78vw;
       aspect-ratio: 2 / 3;
       position: relative;
       transform-style: preserve-3d;
@@ -114,12 +129,12 @@
     .card-face {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 16px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       overflow: hidden;
       box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.65),
+        0 20px 40px rgba(0, 0, 0, 0.65),
         0 0 0 1px rgba(255, 230, 170, 0.35);
       background: #fdf6e9;
     }
@@ -156,30 +171,32 @@
     .card-edge {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 16px;
       background: #e8dcc5;
       transform: translateZ(0px);
     }
 
     .controls {
       z-index: 10;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
       max-width: 440px;
     }
 
     .hint {
-      font-size: 0.8rem;
-      color: rgba(255, 248, 235, 0.78);
+      font-size: 0.74rem;
+      line-height: 1.3;
+      color: rgba(255, 248, 235, 0.8);
       text-align: center;
     }
 
     .btn-group {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -191,21 +208,21 @@
       backdrop-filter: blur(8px);
       color: #fff8eb;
       font-family: 'Prompt', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      padding: 9px 15px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s ease;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     button:hover, .map-link:hover {
       background: rgba(255, 223, 145, 0.28);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     button:active {
@@ -217,11 +234,7 @@
       color: #240205;
       font-weight: 600;
       border: none;
-      box-shadow: 0 6px 20px rgba(212, 163, 56, 0.35);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #e3b448 0%, #c99226 100%);
+      box-shadow: 0 6px 18px rgba(212, 163, 56, 0.35);
     }
 
     .music-on {
@@ -269,9 +282,6 @@
   </footer>
 
   <script>
-    // ==========================================
-    // 1. ระบบเสียงสังเคราะห์ปลอดลิขสิทธิ์ (Web Audio API)
-    // ==========================================
     const SoundEngine = (() => {
       let ctx = null;
       let isPlaying = false;
@@ -279,7 +289,6 @@
       let noteIdx = 0;
       let lastSpinSoundTime = 0;
 
-      // เมโลดี้คริสต์มาสสไตล์กล่องดนตรีที่แต่งขึ้นใหม่ (ปลอดลิขสิทธิ์ 100%)
       const melody = [
         { f: 523.25, d: 0.45 }, { f: 659.25, d: 0.45 }, { f: 783.99, d: 0.45 },
         { f: 659.25, d: 0.45 }, { f: 880.00, d: 0.45 }, { f: 783.99, d: 0.90 },
@@ -306,7 +315,6 @@
         return ctx;
       }
 
-      // เอฟเฟกต์เสียงตอนหมุนการ์ด (เสียงฟึ่บเบาๆ + เสียงกระดิ่งแก้วใสๆ)
       function playSpin(power = 0.6) {
         const audio = unlock();
         if (!audio) return;
@@ -317,7 +325,6 @@
 
         const p = Math.max(0.2, Math.min(1, power));
 
-        // เสียงฟึ่บของกระดาษหมุน
         const len = Math.floor(audio.sampleRate * 0.16);
         const buf = audio.createBuffer(1, len, audio.sampleRate);
         const data = buf.getChannelData(0);
@@ -345,7 +352,6 @@
         noise.start(now);
         noise.stop(now + 0.17);
 
-        // เสียงกระดิ่งคริสต์มาสเบาๆ ตอนหมุนหรือกดพลิก
         const chimes = [1046.5, 1318.5, 1567.98, 1760.0];
         const freq = chimes[Math.floor(Math.random() * chimes.length)];
 
@@ -364,7 +370,7 @@
         osc.stop(now + 0.36);
       }
 
-      function playNote(freq, dur) {
+function playNote(freq, dur) {
         if (!isPlaying || !ctx || freq <= 0) return;
         const now = ctx.currentTime;
 
@@ -406,9 +412,6 @@
       return { unlock, playSpin, toggleMusic };
     })();
 
-    // ==========================================
-    // 2. ระบบหมุนการ์ด 3D 360 องศา
-    // ==========================================
     (() => {
       const cardStage = document.getElementById('card-stage');
       const cardEl = document.getElementById('card-3d');
@@ -522,9 +525,6 @@
       });
     })();
 
-    // ==========================================
-    // 3. ระบบเอฟเฟกต์หิมะตก
-    // ==========================================
     (() => {
       const snowCanvas = document.getElementById('snow-canvas');
       const sctx = snowCanvas.getContext('2d');
